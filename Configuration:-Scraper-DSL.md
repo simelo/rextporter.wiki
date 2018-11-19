@@ -1,7 +1,7 @@
 
 # Service scraper DSL
 
-[Rextporter](https://github.com/simelo/rextporter) retrieves data exported by multiple services so as to extract metrics. The scraper uses configuration [toml files](https://github.com/toml-lang/toml) to determine the location of values that should be extracted. This is the default configuration format, but also turns out to be cryptic. The tool supports a more readable configuration language, documented hereinafter.
+[Rextporter](https://github.com/simelo/rextporter) retrieves data exported by multiple services so as to extract metrics. The scraper uses [toml files](https://github.com/toml-lang/toml) to determine the location of values that should be extracted. This is the default configuration format, but also turns out to be cryptic. The tool supports a more readable configuration language, documented hereinafter.
 
 # Full BNF representation
 
@@ -14,7 +14,10 @@ TODO: Grammar BNF
 The following file could be used to define how 
 
 ```
-METRICS FOR skycoin
+DATASET
+    FOR SERVICE skycoin
+    FOR STACK   skyfiber   
+
     DEFINE AUTH rest_csrf AS "skyauth"
         SET "url" TO "/api/v1/csrf"
         SET "method" TO "GET"
