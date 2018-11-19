@@ -43,10 +43,12 @@ METRICS FOR skycoin
             METRIC
                 NAME "skycoin_pex_connections"
                 TYPE COUNTER_VECTOR
-                LABELS "state", "outgoing", "listen_port", "user_agent", "is_trusted", "burn_factor", "max_txn_size", "max_decimals", "height"
+                LABELS "state", "outgoing", "listen_port", "user_agent",
+                       "is_trusted", "burn_factor", "max_txn_size",
+                       "max_decimals", "height"
                 SET "path" TO "connections[*]"
-                SET "label_path:is_trusted" TO "is_trusted_peer"
-                SET "label_path:burn_factor" TO "unconfirmed_verify_transaction.burn_factor"
+                SET "label_path:is_trusted"   TO "is_trusted_peer"
+                SET "label_path:burn_factor"  TO "unconfirmed_verify_transaction.burn_factor"
                 SET "label_path:max_txn_size" TO "unconfirmed_verify_transaction.max_transaction_size"
                 SET "label_path:max_decimals" TO "unconfirmed_verify_transaction.max_decimals"
 
