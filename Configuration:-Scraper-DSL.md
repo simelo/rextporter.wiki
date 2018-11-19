@@ -3,15 +3,9 @@
 
 [Rextporter](https://github.com/simelo/rextporter) retrieves data exported by multiple services so as to extract metrics. The scraper uses [toml files](https://github.com/toml-lang/toml) to determine the location of values that should be extracted. This is the default configuration format, but also turns out to be cryptic. The tool supports a more readable configuration language, documented hereinafter.
 
-# Full BNF representation
-
-```
-TODO: Grammar BNF
-```
-
 # Example config file
 
-The following file could be used to define how 
+Let's analyze first an example configuration for scraping (part of) the [Skycoin REST API](https://github.com/skycoin/skycoin/tree/master/src/api).
 
 ```
 DATASET
@@ -23,6 +17,8 @@ DATASET
         SET "method" TO "GET"
         SET "header" TO "X-CSRF-Token"
         SET "json_path" TO "csrf_token"
+
+    EMBED '/api/v2/metrics'
 
     GET rest_endpoint FROM '/api/v1/health'
         AUTH "skyauth"
@@ -58,3 +54,10 @@ DATASET
 ```
 
 TODO: Explain example
+
+# Full BNF representation
+
+```
+TODO: Grammar BNF
+```
+
