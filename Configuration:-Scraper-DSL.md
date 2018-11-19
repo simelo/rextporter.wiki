@@ -8,6 +8,8 @@
 Let's analyze first an example configuration for scraping (part of) the [Skycoin REST API](https://github.com/skycoin/skycoin/tree/master/src/api).
 
 ```
+# Sample .REXT file with scraping rules for the Skycoin REST API
+
 DATASET
     FOR SERVICE skycoin
     FOR STACK   skyfiber   
@@ -53,7 +55,14 @@ DATASET
 
 ```
 
-TODO: Explain example
+A scraping specification file is saved in plain text files with `.rxt` extension.
+All characters following `#` char are ignored and considered as comments.
+Scraper declaration should always start with `DATASET` keyword followed by
+`SERVICE` and/ or `STACK` sections. The later specify the services this specification
+can be applied upon. In this particular case the rules are suitable for scraping
+`skycoin` node instances as well as any other fiber coin service as long as it will
+be tagged as `skyfiber`. SkyFiber coins are customzed altcoin clones powered by
+Skycoin technology stack and thereby expose the same REST API endpoints.
 
 # Full BNF representation
 
