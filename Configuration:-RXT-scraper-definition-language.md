@@ -20,9 +20,9 @@ DATASET
         SET "header" TO "X-CSRF-Token"
         SET "json_path" TO "csrf_token"
 
-    EMBED '/api/v2/metrics'
+    GET forward_metrics FROM '/api/v2/metrics'
 
-    GET rest_endpoint FROM '/api/v1/health'
+    GET rest_api FROM '/api/v1/health'
         AUTH "skyauth"
         EXTRACT USING "jsonpath"
             METRIC
@@ -38,7 +38,7 @@ DATASET
                 TYPE COUNTER
                 SET "path" TO "blockchain.head.seq"
 
-    GET rest_endpoint AT '/api/v1/network/connections'
+    GET rest_api AT '/api/v1/network/connections'
         AUTH "skyauth"
         EXTRACT USING "jsonpath"
             METRIC
