@@ -100,6 +100,27 @@ service. Other options may have a special meaning for each scrapper. For instanc
 to the name of the metrics scraped from the source. If missing then the name of the
 service being scrapped will be used by default.
 
+Raw data obtained from third-party services may contain a non-trivial amount of
+values distributed in arbitrary ways. These transformations are specified in
+`EXTRACT` sections included in the body of `GET` and `POST`. The type of
+extractor must be specified. In the example, since responses of Skycoin REST API
+return JSON data, individual metrics are sundered out by `jsonpath` extractor.
+
+The body of `EXTRACT` section typically includes a number of `METRIC` definitions.
+Each one of them must have `NAME`, and `TYPE` clauses. Presence of `DESCRIPTION`
+is optional. Likewise, the inclusion of optional `LABELS` clause transform the
+metric into a vector. If missing then target metric is bound to a single value.
+As usual `METRIC` sections support `SET` clauses. In the example they are used to
+specify the path to the object containing the value of the metric (i.e. `path`)
+and, for vectors, the path to the field containing the value for a given label
+relative to aforementioned root object (e.g. `label_path:is_trusted`). In other
+words the `jsonpath` extractor will locate the object at `path` and, in case of
+vectors, for each label it will start a second search for values included in
+that object at path `label_path:<label_name>`. Notice that all labels might not
+require a corresponding path expression explicitly declared since the scrapper
+falls back to using label name for this purpose. That's the case of `state` in
+sample dataset definition, for instance.
+
 # BNF representation
 
 ```
