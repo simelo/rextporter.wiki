@@ -58,11 +58,25 @@ DATASET
 A scraping specification file is saved in plain text files with `.rxt` extension.
 All characters following `#` char are ignored and considered as comments.
 Scraper declaration should always start with `DATASET` keyword followed by
-`SERVICE` and/ or `STACK` sections. The later specify the services this specification
+`SERVICE` and/ or `STACK` sections. The later belong in dataset definition body
+(determined by indentation) and specify the services this specification
 can be applied upon. In this particular case the rules are suitable for scraping
 `skycoin` node instances as well as any other fiber coin service as long as it will
 be tagged as `skyfiber`. SkyFiber coins are customzed altcoin clones powered by
 Skycoin technology stack and thereby expose the same REST API endpoints.
+
+Multiple sections may be included in dataset body. In the example `DEFINE` section
+is used to declare the authentication mechanism (i.e. `AUTH`) to be used when
+interacting with the services . The `AUTH` data could be specified inside every
+section that follows, but that would be tedious to write and maintain, hence the
+need for reusability. The first line states that this authenticator instance will be
+referred to by name as `skyauth`, and that `rest_csrf` strategy should be
+used to authenticate against the target service. In a few words this means that
+CSRF tokens will be obtained by sending a request to a URL with `GET` method.
+The response will be a JSON object including an access token in `csrf_token` field
+which should be set in `X-CSRF-Token` header of all subsequent HTTP requests
+forwarded to the service. All these parameters are specified in
+`SET <param> TO <value>` clauses inside `DEFINE` section body.
 
 # Full BNF representation
 
