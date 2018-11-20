@@ -95,7 +95,10 @@ Another notable example for HTTP scrappers are options starting with `PARAM` pre
 Those may be used to specify URL parameters (for `GET`) or key value pairs in
 HTTP request body (for `POST`). On the other hand, `auth` option is reserved to bind
 the name of an authenticator to the scraper, should this be needed to access the
-service.
+service. Other options may have a special meaning for each scrapper. For instance,
+`forward_metrics` accepts a `prefix` option. Its value is used to prepend a string
+to the name of the metrics scraped from the source. If missing then the name of the
+service being scrapped will be used by default.
 
 # BNF representation
 
