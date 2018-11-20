@@ -79,12 +79,21 @@ which should be set in `X-CSRF-Token` header of all subsequent HTTP requests
 forwarded to the service. All these parameters are specified in
 `SET <param> TO <value>` clauses inside `DEFINE` section body.
 
-Scraping rules are specified in `GET` sections. All the structure of the whole
+Scraping rules are specified in `GET` and `POST` sections. The whole structure of the
 section dependes on the scraper type declared. In the example both `rest_api` and
 `forward_metrics` are used. The former is used to scrape data exposed by an external
 REST API whereas the later instructs the scraper to retrieve Prometheus metrics
 exported by the service and merge them with the other metrics defined for the
 data set.
+
+In a way similar to aforementioned `DEFINE` section, both `GET` and `POST` support 
+scraper customization via a series of `SET` clauses. Some options may have special
+meanings. For instance, all scrappers requesting HTTP URLs should comply to the
+convention that options names starting with `HTTP_` prefix are reserved for specifying
+HTTP header values. Other features may add other headers (e.g. see `AUTH` above).
+Another notable example for HTTP scrappers are options starting with `PARAM` prefix.
+Those may be used to specify URL parameters (for `GET`) or key value pairs in
+HTTP request body (for `POST`).
 
 # Full BNF representation
 
