@@ -21,9 +21,10 @@ DATASET
         SET "json_path" TO "csrf_token"
 
     GET forward_metrics FROM '/api/v2/metrics'
+        SET "prefix" TO "skycoinexample"
 
     GET rest_api FROM '/api/v1/health'
-        AUTH "skyauth"
+        SET "auth" TO "skyauth"
         EXTRACT USING "jsonpath"
             METRIC
                 NAME "skycoin_auth_csrf_enabled"
@@ -39,11 +40,11 @@ DATASET
                 SET "path" TO "blockchain.head.seq"
 
     GET rest_api AT '/api/v1/network/connections'
-        AUTH "skyauth"
+        SET "auth" TO "skyauth"
         EXTRACT USING "jsonpath"
             METRIC
                 NAME "skycoin_pex_connections"
-                TYPE COUNTER_VECTOR
+                TYPE COUNTER
                 LABELS "state", "outgoing", "listen_port", "user_agent",
                        "is_trusted", "burn_factor", "max_txn_size",
                        "max_decimals", "height"
