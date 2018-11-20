@@ -3,7 +3,7 @@
 
 [Rextporter](https://github.com/simelo/rextporter) retrieves data exported by multiple services so as to extract metrics. The scraper uses [toml files](https://github.com/toml-lang/toml) to determine the location of values that should be extracted. This is the default configuration format, but also turns out to be cryptic. The tool supports a more readable configuration language, documented hereinafter.
 
-# Example config file
+# Example RXT scrapper specification
 
 Let's analyze first an example configuration for scraping (part of) the [Skycoin REST API](https://github.com/skycoin/skycoin/tree/master/src/api).
 
