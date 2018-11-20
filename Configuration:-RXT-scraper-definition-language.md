@@ -93,9 +93,11 @@ convention that options names starting with `HTTP_` prefix are reserved for spec
 HTTP header values. Other features may add other headers (e.g. see `AUTH` above).
 Another notable example for HTTP scrappers are options starting with `PARAM` prefix.
 Those may be used to specify URL parameters (for `GET`) or key value pairs in
-HTTP request body (for `POST`).
+HTTP request body (for `POST`). On the other hand, `auth` option is reserved to bind
+the name of an authenticator to the scraper, should this be needed to access the
+service.
 
-# Full BNF representation
+# BNF representation
 
 ```
 TODO: Grammar BNF
