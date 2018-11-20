@@ -78,6 +78,13 @@ which should be set in `X-CSRF-Token` header of all subsequent HTTP requests
 forwarded to the service. All these parameters are specified in
 `SET <param> TO <value>` clauses inside `DEFINE` section body.
 
+Scraping rules are specified in `GET` sections. All the structure of the whole
+section dependes on the scraper type declared. In the example both `rest_api` and
+`forward_metrics` are used. The former is used to scrape data exposed by an external
+REST API whereas the later instructs the scraper to retrieve Prometheus metrics
+exported by the service and merge them with the other metrics defined for the
+data set.
+
 # Full BNF representation
 
 ```
