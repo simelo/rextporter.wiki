@@ -8,7 +8,7 @@
 Let's analyze first an example configuration for scraping (part of) the [Skycoin REST API](https://github.com/skycoin/skycoin/tree/master/src/api).
 
 ```
-# Sample .REXT file with scraping rules for the Skycoin REST API
+# Sample .RXT file with scraping rules for the Skycoin REST API
 
 DATASET
     FOR SERVICE skycoin
@@ -123,7 +123,49 @@ sample dataset definition, for instance.
 
 # BNF representation
 
+The grammar relies on the following lexical tokens:
+
+- `KEY` : Language keywords
+- `BLK` : Indentation. Marks end of line and start of a new block
+- `IND` : Continuation. Marks end of line and continuation of same block
+- `EOB` : End of block
+- `BER` : Indentation error. Unexpected number of leading whitespace chars
+- `STR` : String constant, enclosed within quotes
+- `VAR` : Variable name
+- `IGN` : Comments are ignored
+- 'PNC' : Punctuator. Usually made out of non-alphanumeric characters
+
+In the BNF grammar included below keywords and punctuators are written
+as strings enclosed in single quote `'` characters.
+
 ```
-TODO: Grammar BNF
+
+DATASET := 'DATASET' BLK MAIN_BLOCK EOB
+MAIN_BLOCK   := MAIN_SECTION [ IND MAIN_SECTION ]...
+MAIN_SECTION := SERVICE_CLAUSE | STACK_CLAUSE | DEFINE_SECTION | SOURCE_SECTION
+SERVICE_CLAUSE := 'FOR SERVICE' VAR
+STACK_CLAUSE := 'FOR STACK' VAR
+DEFINE_SECTION := DEFINE_VERB VAR 'AS' ID [ BLK OPTIONS_BLOCK EOB ]
+DEFINE_VERB := 'DEFINE AUTH'
+SOURCE_SECTION := SOURCE_VERB VAR 'FROM' STRING [ BLK SOURCE_BLOCK EOB ]
+SOURCE_VERB := 'GET' | 'POST'
+SOURCE_BLOCK := SOURCE_SECTION [ IND SOURCE_SECTION ]...
+SOURCE_SECTION := EXTRACT_BLOCK | OPTIONS_BLOCK
+EXTRACT_BLOCK := 'EXTRACT USING' ID METRIC_BLOCK
+METRIC_BLOCK := METRIC_SECTION [ IND METRIC_SECTION ]
+METRIC_SECTION := 'METRIC' BLK MBLOCK EOB
+MBLOCK := MSECTION [ IND MSECTION ]
+MSECTION := MFIELD_CLAUSE | OPTIONS_BLOCK
+MFIELD_CLAUSE := MFIELD | MTYPE | MLABELS
+MTYPE := 'TYPE' MTYPE_VALUE
+MTYPE_VALUE := 'GAUGE' | 'COUNTER' | 'HISTOGRAM' | 'SUMMARY'
+MFIELD := MFIELD_NAME STRING
+MFIELD_NAME := 'NAME' | 'DESCRIPTION'
+MLABELS := 'LABELS' STRING_LIST
+STRING_LIST := STRING [ ',' STRING ]...
+OPTIONS_BLOCK := SET_CLAUSE [ IND SET_CLAUSE ]...
+SET_CLAUSE := 'SET' STRING 'TO' STRING
+ID := ( VAR | STRING )
+
 ```
 
