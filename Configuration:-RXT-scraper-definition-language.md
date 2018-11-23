@@ -129,11 +129,11 @@ The grammar relies on the following lexical tokens:
 - `BLK` : Indentation. Marks end of line and start of a new block
 - `EOL` : End of line and continuation of indentation for the same block
 - `EOB` : End of block
-- `BIR` : Indentation error. Unexpected number of leading whitespace chars
+- `BIE` : Indentation error. Unexpected number of leading whitespace chars
 - `STR` : String constant, enclosed within quotes
 - `VAR` : Variable name
 - `IGN` : Comments are ignored
-- 'PNC' : Punctuator. Usually made out of non-alphanumeric characters
+- `PNC` : Punctuator. Usually made out of non-alphanumeric characters
 
 In the BNF grammar included below keywords and punctuators are written
 as strings enclosed in single quote `'` characters.
@@ -152,9 +152,9 @@ SOURCE_VERB     := 'GET' | 'POST'
 SOURCE_BLOCK    := SOURCE_SECTION [ EOL SOURCE_SECTION ]...
 SOURCE_SECTION  := EXTRACT_BLOCK | OPTIONS_BLOCK
 EXTRACT_BLOCK   := 'EXTRACT USING' ID METRIC_BLOCK
-METRIC_BLOCK    := METRIC_SECTION [ EOL METRIC_SECTION ]
+METRIC_BLOCK    := METRIC_SECTION [ EOL METRIC_SECTION ]...
 METRIC_SECTION  := 'METRIC' BLK MBLOCK EOB
-MBLOCK          := MSECTION [ EOL MSECTION ]
+MBLOCK          := MSECTION [ EOL MSECTION ]...
 MSECTION        := MFIELD_CLAUSE | OPTIONS_BLOCK
 MFIELD_CLAUSE   := MFIELD | MTYPE | MLABELS
 MTYPE           := 'TYPE' MTYPE_VALUE
