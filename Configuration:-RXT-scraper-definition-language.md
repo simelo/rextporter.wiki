@@ -39,7 +39,7 @@ DATASET
                 TYPE COUNTER
                 SET "path" TO "blockchain.head.seq"
 
-    GET rest_api AT '/api/v1/network/connections'
+    GET rest_api FROM '/api/v1/network/connections'
         SET "auth" TO "skyauth"
         EXTRACT USING "jsonpath"
             METRIC
@@ -140,7 +140,7 @@ as strings enclosed in single quote `'` characters.
 
 ```
 
-DATASET         := 'DATASET' BLK MAIN_BLOCK EOB
+DATASET         := 'DATASET' BLK MAIN_BLOCK EOL
 MAIN_BLOCK      := MAIN_SECTION [ EOL MAIN_SECTION ]...
 MAIN_SECTION    := SERVICE_CLAUSE | STACK_CLAUSE | DEFINE_SECTION | SOURCE_SECTION
 SERVICE_CLAUSE  := 'FOR SERVICE' VAR
