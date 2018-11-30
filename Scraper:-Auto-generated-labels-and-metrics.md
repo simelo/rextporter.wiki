@@ -1,0 +1,1 @@
+TODO: Document [auto-labels and auto-metrics](https://github.com/simelo/rextporter/issues/54)
