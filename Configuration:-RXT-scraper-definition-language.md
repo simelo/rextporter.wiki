@@ -107,7 +107,7 @@ extractor must be specified. In the example, since responses of Skycoin REST API
 return JSON data, individual metrics are sundered out by `jsonpath` extractor.
 
 The body of `EXTRACT` section typically includes a number of `METRIC` definitions.
-Each one of them must have `NAME`, and `TYPE` clauses. Presence of `DESCRIPTION`
+Each one of them must have `NAME`, and `TYPE` clauses. Presence of `HELP`
 is optional. Likewise, the inclusion of optional `LABELS` clause transform the
 metric into a vector. If missing then target metric is bound to a single value.
 As usual `METRIC` sections support `SET` clauses. In the example they are used to
@@ -125,6 +125,7 @@ sample dataset definition, for instance.
 
 The grammar relies on the following lexical tokens:
 
+- `CTX` : Dummy token aimed at setting parsing context
 - `KEY` : Language keywords
 - `BLK` : Indentation. Marks end of line and start of a new block
 - `EOL` : End of line and continuation of indentation for the same block
@@ -140,47 +141,35 @@ as strings enclosed in single quote `'` characters.
 
 ```
 
-DATASET         ::= 'DATASET' BLK MAIN_BLOCK EOL
+DATASET         ::= CTX 'DATASET' BLK [ SERVICE_CLAUSE EOL ] [ STACK_CLAUSE EOL ] [ OPTIONS_BLOCK EOL ] MAIN_BLOCK EOB EOL
 MAIN_BLOCK      ::= MAIN_SECTION [ EOL MAIN_SECTION ]...
-MAIN_SECTION    ::= SERVICE_CLAUSE
-                  | STACK_CLAUSE
-                  | DEFINE_SECTION
+MAIN_SECTION    ::= DEFINE_SECTION
                   | SOURCE_SECTION
-                  | OPTIONS_BLOCK
-SERVICE_CLAUSE  ::= 'FOR SERVICE' ID [ ID ]...
-STACK_CLAUSE    ::= 'FOR STACK' ID [ ID ]...
+SERVICE_CLAUSE  ::= 'FOR SERVICE' ID ',' [ ID ]...
+STACK_CLAUSE    ::= 'FOR STACK' ID ',' [ ID ]...
 DEFINE_SECTION  ::= DEFINE_VERB VAR 'AS' ID [ BLK OPTIONS_BLOCK EOB ]
-DEFINE_VERB     ::= 'DEFINE AUTH'
 SOURCE_SECTION  ::= SOURCE_VERB VAR 'FROM' STR [ BLK SOURCE_BLOCK EOB ]
-SOURCE_VERB     ::= 'GET'
-                  | 'POST'
-SOURCE_BLOCK    ::= SSECTION [ EOL SSECTION ]...
-SSECTION        ::= EXTRACT_BLOCK
-                  | OPTIONS_BLOCK
-EXTRACT_BLOCK   ::= 'EXTRACT USING' ID EBLOCK
-EBLOCK          ::= ESECTION [ EOL ESECTION ]...
-ESECTION        ::= METRIC_BLOCK
-                  | OPTIONS_BLOCK
+SOURCE_BLOCK    ::= [ OPTIONS_BLOCK EOL ] SSECTION
+SSECTION        ::= EXTRACT_BLOCK [ EOL EXTRACT_BLOCK ]...
+EXTRACT_BLOCK   ::= 'EXTRACT USING' ID BLK [ OPTIONS_BLOCK EOL ] METRIC_BLOCK EOB
 METRIC_BLOCK    ::= METRIC_SECTION [ EOL METRIC_SECTION ]...
-METRIC_SECTION  ::= 'METRIC' BLK MBLOCK EOB
-MBLOCK          ::= MSECTION [ EOL MSECTION ]...
-MSECTION        ::= MFIELD_CLAUSE
-                  | OPTIONS_BLOCK
-MFIELD_CLAUSE   ::= MFIELD
-                  | MTYPE
-                  | MLABELS
+METRIC_SECTION  ::= 'METRIC' BLK MBLOCK_NAME EOL MTYPE [ EOL MHELP ] [ EOL MLABELS ] [ EOL OPTIONS_BLOCK ] EOB
+MNAME           ::= 'NAME' ID
 MTYPE           ::= 'TYPE' MTYPE_VALUE
-MTYPE_VALUE     ::= 'GAUGE'
-                  | 'COUNTER'
-                  | 'HISTOGRAM'
-                  | 'SUMMARY'
-MFIELD          ::= MFIELD_NAME STR
-MFIELD_NAME     ::= 'NAME'
-                  | 'DESCRIPTION'
+MHELP           ::= 'HELP' STR
 MLABELS         ::= 'LABELS' STRING_LIST
 STRING_LIST     ::= STR [ ',' STR ]...
 OPTIONS_BLOCK   ::= SET_CLAUSE [ EOL SET_CLAUSE ]...
 SET_CLAUSE      ::= 'SET' STR 'TO' STR
+DEFINE_VERB     ::= 'DEFINE AUTH'
+MTYPE_VALUE     ::= 'GAUGE'
+                  | 'COUNTER'
+                  | 'HISTOGRAM'
+                  | 'SUMMARY'
+MFIELD_NAME     ::= 'NAME'
+                  | 'HELP'
+SOURCE_VERB     ::= 'GET'
+                  | 'QUERY'
 ID              ::= VAR
                   | STR
 
